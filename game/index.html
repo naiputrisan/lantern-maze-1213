@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Maze — find the Sun Key, outrun the wardens</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23ffb340'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="shell">
+  <header id="topbar">
+    <div id="brand">
+      <span id="lantern-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Lantern Maze</h1>
+        <p id="tagline">Find the Sun Key. Light the map. Slip past the wardens.</p>
+      </div>
+    </div>
+    <div id="hud" role="status" aria-label="Run statistics">
+      <div class="stat"><label>Level</label><strong id="hud-level">1</strong></div>
+      <div class="stat"><label>Time</label><strong id="hud-time">0:00.0</strong></div>
+      <div class="stat"><label>Moves</label><strong id="hud-moves">0</strong></div>
+      <div class="stat"><label>Gems</label><strong id="hud-gems">0/0</strong></div>
+      <div class="stat"><label>Hearts</label><strong id="hud-hearts">♥♥♥</strong></div>
+      <div class="stat key-stat"><label>Sun Key</label><strong id="hud-key">not yet</strong></div>
+    </div>
+  </header>
+
+  <section id="stage">
+    <div id="board-wrap">
+      <canvas id="board" width="664" height="640" aria-label="The maze"></canvas>
+      <div id="banner" hidden>
+        <h2 id="banner-title">You escaped!</h2>
+        <p id="banner-text"></p>
+        <div id="banner-stars" aria-hidden="true"></div>
+        <button id="banner-button" type="button">Next maze →</button>
+      </div>
+      <div id="toast" hidden></div>
+    </div>
+
+    <aside id="side">
+      <section class="panel" id="map-panel">
+        <h2>Your map <span id="map-percent">0% lit</span></h2>
+        <canvas id="minimap" width="300" height="300" aria-label="Map that fills in as you explore"></canvas>
+        <p class="hint">Blank stone is unexplored. Every corridor you walk is inked in.</p>
+      </section>
+      <section class="panel" id="objective-panel">
+        <h2>Objective</h2>
+        <ol id="objective-list">
+          <li id="obj-key">Take the <b>Sun Key</b> from its dead end</li>
+          <li id="obj-gems">Grab gems for score (optional, risky)</li>
+          <li id="obj-exit">Reach the <b>green exit gate</b> and escape</li>
+        </ol>
+        <p id="best-line">Best escape: —</p>
+      </section>
+      <section class="panel" id="controls-panel">
+        <h2>Controls</h2>
+        <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows — walk<br>
+        Click a corridor — pathfind there<br>
+        <kbd>Shift</kbd> — hurry (wardens notice)<br>
+        <kbd>R</kbd> restart · <kbd>N</kbd> new seed · <kbd>M</kbd> sound</p>
+        <div id="buttons">
+          <button id="btn-restart" type="button">↻ Restart</button>
+          <button id="btn-new" type="button">⚄ New maze</button>
+          <button id="btn-sound" type="button">♪ Sound on</button>
+        </div>
+      </section>
+      <section class="panel" id="legend-panel">
+        <h2>Legend</h2>
+        <ul id="legend">
+          <li><i class="dot you"></i>You, with the lantern</li>
+          <li><i class="dot exit"></i>Exit gate (needs the key)</li>
+          <li><i class="dot key"></i>Sun Key</li>
+          <li><i class="dot warden"></i>Warden — touch costs a heart</li>
+          <li><i class="dot thorn"></i>Thorns — +3s and a stumble</li>
+        </ul>
+      </section>
+    </aside>
+  </section>
+  <footer id="foot">Seed <span id="seed-label">—</span> · Every maze is generated fresh · Wrong turns cost time, wardens cost hearts · Beat par for three stars ★★★</footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
